@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salimzhan Galymbek — визитка разработчика</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <h1 id="title">Salimzhan Galymbek</h1>
+    <p class="subtitle">Студент 2 курса · Full-stack разработка</p>
+    <button id="themeBtn" type="button">🌙 Тёмная тема</button>
+  </header>
+
+  <main>
+    <section class="about">
+      <h2>Обо мне</h2>
+      <img src="https://placehold.co/160x160?text=SG" alt="Фото Salimzhan Galymbek" width="160" height="160">
+      <p>Изучаю веб-разработку: от вёрстки до серверной части. Делаю учебный проект «АгроМаркет» — магазин фермерских продуктов.</p>
+      <p>Почта: <a href="mailto:galym.salimzhan@gmail.com">galym.salimzhan@gmail.com</a> · <a href="https://github.com" target="_blank" rel="noopener">GitHub</a></p>
+    </section>
+
+    <section>
+      <h2>Навыки</h2>
+      <div class="cards">
+        <div class="card"><h3>HTML</h3><p>Семантическая разметка</p></div>
+        <div class="card"><h3>CSS</h3><p>Flexbox и Grid</p></div>
+        <div class="card"><h3>JavaScript</h3><p>DOM и события</p></div>
+      </div>
+      <h3>Интересы</h3>
+      <ul>
+        <li>Веб-разработка</li>
+        <li>Базы данных</li>
+        <li>Сельское хозяйство и агротех</li>
+      </ul>
+    </section>
+
+    <section class="greet">
+      <h2>Познакомимся?</h2>
+      <form id="nameForm">
+        <label for="nameInput">Ваше имя</label>
+        <input id="nameInput" type="text" placeholder="Например, Дана" required>
+        <button type="submit">Поздороваться</button>
+      </form>
+      <p id="greeting"></p>
+      <button id="greetBtn" type="button">Нажми меня (0)</button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Выполнил: Salimzhan Galymbek. Почта: galym.salimzhan@gmail.com</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

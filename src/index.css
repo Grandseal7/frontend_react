@@ -1,0 +1,62 @@
+/* src/index.css — базовые стили (перенесены из style.css статической версии, ЛР1–ЛР3) */
+:root {
+  --green: #2e7d32;
+  --green-dark: #1b5e20;
+  --green-light: #e8f5e9;
+  --border: #dfe6dc;
+  --text: #1f2a1f;
+  --muted: #5b6b58;
+  --danger: #c62828;
+  --bg: #f5f7f2;
+  font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+a { color: var(--green-dark); }
+a:hover { color: var(--green); }
+
+h1, h2, h3 { line-height: 1.25; }
+
+button {
+  font: inherit;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  background: var(--green);
+  color: #fff;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: var(--green-dark); }
+button:disabled { background: #a5b3a2; cursor: not-allowed; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid #81c784;
+  outline-offset: 2px;
+}
+
+.link-button {
+  background: none;
+  color: var(--danger);
+  padding: 4px 6px;
+  text-decoration: underline;
+}
+.link-button:hover:not(:disabled) { background: #fdecea; }
+
+input, select, textarea {
+  font: inherit;
+  padding: 8px 12px;
+  border: 1px solid #b9c4b5;
+  border-radius: 6px;
+  background: #fff;
+}
+
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+th { background: var(--green-light); }
+.table-wrap { overflow-x: auto; margin: 12px 0; }
+
+.muted { color: var(--muted); }
+.loading { color: var(--muted); font-style: italic; }
+.msg-ok { color: var(--green-dark); background: var(--green-light); padding: 8px 12px; border-radius: 6px; }
+.msg-err { color: var(--danger); background: #fdecea; padding: 8px 12px; border-radius: 6px; }
+.msg-ok p, .msg-err p { margin: 0; }

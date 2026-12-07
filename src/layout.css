@@ -1,0 +1,254 @@
+/* src/layout.css — раскладка: box model, Flexbox, Grid, mobile-first (ЛР4) */
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* width/height включают padding и border */
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, Arial, sans-serif;
+  background: var(--bg, #f5f7f2);
+  color: #1f2a1f;
+}
+
+img {
+  max-width: 100%; /* картинка никогда не вылезет за контейнер */
+  display: block;
+}
+
+#root { min-height: 100vh; display: flex; flex-direction: column; }
+
+/* ===== Шапка (mobile-first: на телефоне — столбик) ===== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 24px;
+  background: #2e7d32;
+  color: #fff;
+}
+
+.logo {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+}
+.logo:hover { color: #fff; }
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  list-style: none; /* убираем точки у <li> */
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a,
+.header-actions a {
+  color: #fff;
+  text-decoration: none;
+}
+.nav-links a:hover,
+.nav-links a.active,
+.header-actions a:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.header-actions,
+.auth-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.auth-bar button { background: #fff; color: #2e7d32; padding: 4px 12px; }
+.auth-bar button:hover:not(:disabled) { background: #e8f5e9; }
+.user-role { opacity: 0.85; font-size: 0.9em; }
+
+.container {
+  flex: 1;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* ===== Макет главной (mobile-first): aside уходит под каталог ===== */
+.page {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.sidebar,
+.contact,
+.admin-form,
+.reviews,
+.order-card,
+.auth-page {
+  background: #fff;
+  border: 1px solid #dfe6dc;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+/* ===== Панель над каталогом ===== */
+.catalog-toolbar {
+  display: flex;
+  flex-wrap: wrap; /* на узком экране поиск перенесётся на новую строку */
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.catalog-toolbar h1 { margin: 0; }
+.catalog-toolbar input {
+  padding: 8px 12px;
+  min-width: 240px;
+  border-radius: 20px;
+}
+
+/* ===== Сетка каталога ===== */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+/* ===== Карточка: кнопка всегда внизу ===== */
+.card {
+  display: flex;
+  flex-direction: column; /* элементы карточки — в столбик */
+  gap: 8px;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #dfe6dc;
+  border-radius: 10px;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.card:hover { box-shadow: 0 6px 18px rgba(46, 125, 50, 0.15); transform: translateY(-2px); }
+
+.card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover; /* обрезать, а не растягивать картинку */
+  border-radius: 6px;
+}
+
+.card h3,
+.card p {
+  margin: 0;
+}
+.card h3 a { text-decoration: none; }
+.card .category { color: var(--muted, #5b6b58); font-size: 0.9em; }
+.card .price { font-weight: 700; font-size: 1.1em; }
+
+.card .cart-actions {
+  margin-top: auto; /* «съедает» всё свободное место сверху — кнопка уезжает вниз */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.card .cart-actions button,
+.card > button { flex: 1; padding: 10px; }
+.card > button { margin-top: auto; }
+
+.card--featured { background: #f1f8e9; border-color: #aed581; }
+
+.badge {
+  align-self: flex-start; /* плашка не растягивается на всю ширину */
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #ffb300;
+  color: #3e2723;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.rating { color: #8d6e00; }
+.rating--empty { color: var(--muted, #5b6b58); font-size: 0.9em; }
+.rating__count { color: var(--muted, #5b6b58); }
+
+/* ===== Формы ===== */
+.contact { grid-column: 1 / -1; } /* от первой до последней линии сетки = вся ширина */
+
+.contact-form,
+.login-form,
+.admin-form,
+.review-form,
+.checkout-form {
+  display: grid;
+  gap: 8px;
+  max-width: 520px;
+}
+
+.contact-form input:user-invalid,
+.login-form input:user-invalid,
+.admin-form input:user-invalid,
+.checkout-form input:user-invalid {
+  border-color: #c62828; /* красная рамка, если пользователь ввёл что-то неправильное */
+}
+
+.auth-page { max-width: 480px; margin: 24px auto; }
+
+/* ===== Страница товара, отзывы, заказы ===== */
+.product-detail__body { display: grid; gap: 24px; margin: 16px 0; }
+.product-detail__body img { border-radius: 10px; width: 100%; max-width: 420px; height: auto; }
+.reviews { margin-top: 24px; }
+.review-list { list-style: none; padding: 0; display: grid; gap: 12px; }
+.review { border-bottom: 1px solid #dfe6dc; padding-bottom: 8px; }
+.review p { margin: 4px 0; }
+.stars { color: #ffb300; letter-spacing: 1px; }
+.stars__empty { color: #d7dcd5; }
+
+.order-card { margin: 12px 0; }
+.order-card__head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.order-card__head h2 { margin: 0; font-size: 1.2rem; }
+.status { padding: 2px 10px; border-radius: 999px; background: #e8f5e9; font-size: 0.9em; }
+.status--cancelled { background: #eceff1; color: #546e7a; }
+
+.farmer-page { display: grid; gap: 16px; }
+
+/* ===== Подвал ===== */
+.site-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: #1b5e20;
+  color: #e8f5e9;
+}
+.site-footer a { color: #fff; }
+.site-footer address { font-style: normal; }
+.site-footer p { margin: 2px 0; }
+
+/* ===== Планшет ===== */
+@media (min-width: 768px) {
+  .site-header { flex-direction: row; justify-content: space-between; }
+  .card--featured { grid-column: span 2; } /* растягиваем, только когда колонок хотя бы две */
+  .site-footer { flex-direction: row; justify-content: space-between; }
+  .product-detail__body { grid-template-columns: minmax(240px, 420px) 1fr; }
+}
+
+/* ===== Десктоп: каталог слева (3 доли), доставка справа (1 доля) ===== */
+@media (min-width: 1024px) {
+  .container { padding: 24px; }
+  .page { grid-template-columns: 3fr 1fr; }
+  .sidebar {
+    align-self: start; /* не растягиваться на всю высоту каталога */
+    position: sticky;
+    top: 90px;
+  }
+}

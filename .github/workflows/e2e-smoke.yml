@@ -1,0 +1,33 @@
+name: E2E smoke (production)
+on:
+  workflow_dispatch:           # кнопка Run workflow
+  schedule:
+    - cron: '0 4 * * *'        # ежедневно 04:00 UTC (09:00 в Астане)
+  deployment_status:           # после каждого успешного деплоя Vercel (в т.ч. Preview)
+jobs:
+  smoke:
+    if: github.event_name != 'deployment_status' || github.event.deployment_status.state == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Smoke против сайта
+        env:
+          BASE_URL: ${{ github.event.deployment_status.target_url || vars.PRODUCTION_URL }}
+        run: |
+          if [ -z "$BASE_URL" ]; then
+            echo "Задайте переменную PRODUCTION_URL (Settings → Secrets and variables → Actions → Variables)"
+            exit 0
+          fi
+          npm run e2e:smoke
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7

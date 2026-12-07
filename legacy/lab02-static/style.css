@@ -1,0 +1,12 @@
+body { margin: 0; font-family: system-ui, Arial, sans-serif; background: #f5f7f2; color: #1f2a1f; }
+.header { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; background: #2e7d32; color: #fff; }
+.header h1 { margin: 0; font-size: 1.4rem; }
+main { max-width: 1100px; margin: 0 auto; padding: 16px; }
+.catalog { display: flex; flex-wrap: wrap; gap: 16px; }
+.catalog h2 { flex-basis: 100%; margin: 0; }
+.card { flex: 1 1 220px; display: flex; flex-direction: column; gap: 8px; padding: 16px; background: #fff; border: 1px solid #dfe6dc; border-radius: 10px; }
+.card img { width: 100%; border-radius: 6px; }
+.card h3, .card p { margin: 0; }
+.card button { margin-top: auto; padding: 10px; border: none; border-radius: 6px; background: #2e7d32; color: #fff; cursor: pointer; }
+.error { flex-basis: 100%; color: #c62828; background: #fdecea; padding: 12px; border-radius: 6px; }
+.footer { text-align: center; padding: 16px; color: #5b6b58; }

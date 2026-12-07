@@ -1,0 +1,17 @@
+{
+  "name": "agromarket-next",
+  "version": "0.1.0",
+  "private": true,
+  "author": "Salimzhan Galymbek <galym.salimzhan@gmail.com>",
+  "scripts": {
+    "dev": "next dev -p 3001",
+    "build": "next build",
+    "start": "next start -p 3001",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "next": "^15.5.4",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  }
+}
