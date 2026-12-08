@@ -1,20 +1,13 @@
-// src/components/ProductReviews.jsx — отзывы о товаре (итоговый проект, ЛР14)
+// src/components/FarmerReviews.jsx — отзывы о фермере (итоговый проект, ЛР14).
+// Отправляем только rating и text: кто автор — сервер берёт из токена, о ком — из адреса.
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { apiFetch, errorMessages } from '../api';
 import { useAuth } from '../context/AuthContext';
 import { formatDate } from '../utils';
+import Stars from './Stars';
 
-function Stars({ value }) {
-  return (
-    <span className="stars" aria-label={`Оценка ${value} из 5`}>
-      {'★'.repeat(value)}
-      <span className="stars__empty">{'★'.repeat(5 - value)}</span>
-    </span>
-  );
-}
-
-export default function ProductReviews({ productId, onChange }) {
+export default function FarmerReviews({ farmerId, onChange }) {
   const { user } = useAuth();
   const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -29,7 +22,7 @@ export default function ProductReviews({ productId, onChange }) {
     let cancelled = false;
     setLoading(true);
     setLoadError(null);
-    apiFetch(`/products/${productId}/reviews`)
+    apiFetch(`/farmers/${farmerId}/reviews`)
       .then((data) => {
         if (!cancelled) setReviews(data);
       })
@@ -42,7 +35,7 @@ export default function ProductReviews({ productId, onChange }) {
     return () => {
       cancelled = true;
     };
-  }, [productId]);
+  }, [farmerId]);
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -50,7 +43,7 @@ export default function ProductReviews({ productId, onChange }) {
     setFormErrors([]);
     setSent(false);
     try {
-      const review = await apiFetch(`/products/${productId}/reviews`, {
+      const review = await apiFetch(`/farmers/${farmerId}/reviews`, {
         method: 'POST',
         body: JSON.stringify({ rating: Number(rating), text }),
       });
@@ -67,7 +60,7 @@ export default function ProductReviews({ productId, onChange }) {
 
   async function handleDelete(id) {
     try {
-      await apiFetch(`/reviews/${id}`, { method: 'DELETE' });
+      await apiFetch(`/farmers/${farmerId}/reviews/${id}`, { method: 'DELETE' });
       setReviews((prev) => prev.filter((r) => r.id !== id));
       onChange?.();
     } catch (err) {
@@ -76,15 +69,16 @@ export default function ProductReviews({ productId, onChange }) {
   }
 
   const alreadyReviewed = user && reviews.some((r) => r.buyerId === user.id);
+  const canWrite = user?.role === 'buyer' && !alreadyReviewed;
 
   return (
-    <section className="reviews" aria-labelledby="reviews-title">
-      <h2 id="reviews-title">Отзывы покупателей</h2>
+    <section className="reviews" aria-labelledby="farmer-reviews-title">
+      <h2 id="farmer-reviews-title">Отзывы о фермере</h2>
 
       {loading && <p>Загрузка отзывов...</p>}
       {loadError && <p role="alert" className="msg-err">{loadError}</p>}
       {!loading && !loadError && reviews.length === 0 && (
-        <p className="muted">Отзывов пока нет — станьте первым.</p>
+        <p className="muted">Отзывов о фермере пока нет.</p>
       )}
 
       {reviews.length > 0 && (
@@ -107,21 +101,21 @@ export default function ProductReviews({ productId, onChange }) {
       )}
 
       {!user && (
-        <p><Link to="/login">Войдите</Link>, чтобы оставить отзыв.</p>
+        <p><Link to="/login">Войдите</Link>, чтобы оставить отзыв о фермере.</p>
       )}
 
-      {user && !alreadyReviewed && (
-        <form className="review-form" onSubmit={handleSubmit} aria-label="Новый отзыв">
-          <label htmlFor="review-rating">Оценка</label>
-          <select id="review-rating" value={rating} onChange={(e) => setRating(e.target.value)}>
+      {canWrite && (
+        <form className="review-form" onSubmit={handleSubmit} aria-label="Отзыв о фермере">
+          <label htmlFor="farmer-review-rating">Оценка</label>
+          <select id="farmer-review-rating" value={rating} onChange={(e) => setRating(e.target.value)}>
             {[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{n}</option>)}
           </select>
 
-          <label htmlFor="review-text">Отзыв</label>
-          <textarea id="review-text" rows="3" maxLength={1000} value={text}
-            onChange={(e) => setText(e.target.value)} placeholder="Что понравилось, что нет?" />
+          <label htmlFor="farmer-review-text">Отзыв</label>
+          <textarea id="farmer-review-text" rows="3" maxLength={1000} value={text}
+            onChange={(e) => setText(e.target.value)} placeholder="Как прошла покупка у этого фермера?" />
 
-          <p className="muted">Оставить отзыв может только тот, кто купил товар.</p>
+          <p className="muted">Оставить отзыв может только тот, кто заказывал товары этого фермера.</p>
           {formErrors.length > 0 && (
             <div role="alert" className="msg-err">
               {formErrors.map((m) => <p key={m}>{m}</p>)}
@@ -129,6 +123,11 @@ export default function ProductReviews({ productId, onChange }) {
           )}
           <button type="submit" disabled={sending}>{sending ? 'Отправляем…' : 'Оставить отзыв'}</button>
         </form>
+      )}
+      {!canWrite && formErrors.length > 0 && (
+        <div role="alert" className="msg-err">
+          {formErrors.map((m) => <p key={m}>{m}</p>)}
+        </div>
       )}
       {sent && <p role="status" className="msg-ok">Спасибо! Отзыв опубликован.</p>}
     </section>

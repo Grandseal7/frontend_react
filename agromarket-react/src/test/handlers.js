@@ -11,7 +11,23 @@ export const reviews = [
   { id: 12, productId: 1, buyerId: 8, author: 'Данияр', rating: 4, text: '', created_at: '2026-11-18T10:00:00Z' },
 ];
 
-export const testUser = { id: 7, name: 'Айгерим', email: 'farmer@agro.kz', role: 'farmer' };
+export const farmers = [
+  { id: 3, name: 'Ержан', region: 'Акмолинская область', productsCount: 2, rating: 4.5, reviewsCount: 2 },
+  { id: 4, name: 'Асель', region: null, productsCount: 0, rating: null, reviewsCount: 0 },
+];
+
+export const farmerProfile = {
+  ...farmers[0],
+  bio: 'Пасека и огород под Астаной',
+  created_at: '2026-01-10T10:00:00Z',
+  categories: [{ name: 'Мёд', count: 1 }, { name: 'Овощи', count: 1 }],
+};
+
+export const farmerReviews = [
+  { id: 21, buyerId: 8, author: 'Данияр', rating: 4, text: 'Всё свежее', created_at: '2026-11-21T10:00:00Z' },
+];
+
+export const testUser ={ id: 7, name: 'Айгерим', email: 'farmer@agro.kz', role: 'farmer' };
 
 // '*' в начале — подходит любой адрес API (localhost:3000, Render ...)
 export const handlers = [
@@ -37,4 +53,15 @@ export const handlers = [
     : HttpResponse.json({ error: 'Требуется вход в систему' }, { status: 401 }))),
 
   http.get('*/api/orders/my', () => HttpResponse.json([])),
+
+  http.get('*/api/categories', () => HttpResponse.json([{ name: 'Мёд', count: 1 }, { name: 'Овощи', count: 1 }])),
+  http.get('*/api/farmers', () => HttpResponse.json(farmers)),
+  http.get('*/api/farmers/:id', ({ params }) => (params.id === String(farmerProfile.id)
+    ? HttpResponse.json(farmerProfile)
+    : HttpResponse.json({ error: 'Фермер не найден' }, { status: 404 }))),
+  http.get('*/api/farmers/:id/products', ({ request }) => {
+    const category = new URL(request.url).searchParams.get('category');
+    return HttpResponse.json(category ? products.filter((p) => p.category === category) : products);
+  }),
+  http.get('*/api/farmers/:id/reviews', () => HttpResponse.json(farmerReviews)),
 ];

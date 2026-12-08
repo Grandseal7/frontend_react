@@ -1,0 +1,13 @@
+node_modules
+dist
+dist-ssr
+*.local
+.env.e2e
+coverage/
+test-results/
+playwright-report/
+playwright/.cache/
+blob-report/
+*.log
+.DS_Store
+.next

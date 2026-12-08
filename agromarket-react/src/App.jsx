@@ -10,6 +10,8 @@ import RegisterPage from './pages/RegisterPage';
 import CartPage from './pages/CartPage';
 import OrdersPage from './pages/OrdersPage';
 import FarmerPage from './pages/FarmerPage';
+import FarmersPage from './pages/FarmersPage';
+import FarmerProfilePage from './pages/FarmerProfilePage';
 import IncomingOrdersPage from './pages/IncomingOrdersPage';
 import AdminPage from './pages/AdminPage';
 import NotFoundPage from './pages/NotFoundPage';
@@ -22,6 +24,8 @@ function App() {
         <Routes>
           <Route path="/" element={<CatalogPage />} />
           <Route path="/products/:id" element={<ProductPage />} />
+          <Route path="/farmers" element={<FarmersPage />} />
+          <Route path="/farmers/:id" element={<FarmerProfilePage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/cart" element={<CartPage />} />

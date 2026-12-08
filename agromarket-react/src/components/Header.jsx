@@ -17,6 +17,7 @@ function Header() {
       <nav aria-label="Основное меню">
         <ul className="nav-links">
           <li><NavLink to="/" end>Каталог</NavLink></li>
+          <li><NavLink to="/farmers">Фермеры</NavLink></li>
           <li><a href="/#delivery">Доставка</a></li>
           <li><a href="/#contact">Оптовая заявка</a></li>
           {user && <li><NavLink to="/orders">Мои заказы</NavLink></li>}

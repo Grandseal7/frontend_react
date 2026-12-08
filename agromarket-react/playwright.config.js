@@ -4,7 +4,7 @@ const baseURL = process.env.BASE_URL || 'http://localhost:5173';
 const isRemote = Boolean(process.env.BASE_URL);
 
 export default defineConfig({
-  testDir: './e2e',
+  testDir: './src/e2e',
   timeout: isRemote ? 90_000 : 30_000,   // бесплатный Render просыпается до минуты
   expect: { timeout: isRemote ? 30_000 : 5_000 },
   retries: process.env.CI ? 2 : 0,

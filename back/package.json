@@ -1,0 +1,13 @@
+{
+  "name": "agromarket-back",
+  "version": "1.0.0",
+  "description": "АгроМаркет — учебный json-server для ЛР2 (статическая витрина в корне репозитория)",
+  "author": "Salimzhan Galymbek <galym.salimzhan@gmail.com>",
+  "private": true,
+  "scripts": {
+    "start": "json-server --watch db.json --port 3001"
+  },
+  "dependencies": {
+    "json-server": "^0.17.4"
+  }
+}

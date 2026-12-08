@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: '0 4 * * *'        # ежедневно 04:00 UTC (09:00 в Астане)
   deployment_status:           # после каждого успешного деплоя Vercel (в т.ч. Preview)
+defaults:
+  run:
+    working-directory: agromarket-react
 jobs:
   smoke:
     if: github.event_name != 'deployment_status' || github.event.deployment_status.state == 'success'
@@ -14,6 +17,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: agromarket-react/package-lock.json
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - name: Smoke против сайта
@@ -29,5 +33,5 @@ jobs:
         if: failure()
         with:
           name: playwright-report
-          path: playwright-report/
+          path: agromarket-react/playwright-report/
           retention-days: 7

@@ -10,9 +10,35 @@
 - Сайт (Vercel): https://agromarket-ЛОГИН.vercel.app
 - API (Render): https://agromarket-api-ЛОГИН.onrender.com/api/health
 
+## Структура репозитория
+
+```text
+agromarket-react/                 # корень репозитория
+├── index.html, style.css, script.js   # ЛР2: статическая витрина (DOM + fetch к json-server)
+├── lab01-vizitka/                # ЛР1: мини-визитка разработчика (HTML, CSS, JS)
+├── back/                         # ЛР2: json-server (db.json) для статической витрины
+├── agromarket-react/             # ЛР3–ЛР14: основное React-приложение (Vite) — его деплоим на Vercel
+│   ├── src/
+│   │   ├── main.jsx              # BrowserRouter → AuthProvider → CartProvider → App
+│   │   ├── App.jsx               # Header, маршруты, Footer
+│   │   ├── api.js                # apiFetch: адрес из VITE_API_URL, токен, ошибки API
+│   │   ├── context/              # AuthContext (вход), CartContext (корзина в localStorage)
+│   │   ├── components/           # ProductCard, Header, ProductReviews, FarmerReviews,
+│   │   │                         # FarmerProfileForm, Rating, Stars, RequireAuth ...
+│   │   ├── pages/                # Catalog, Product, Farmers, FarmerProfile, Login, Register,
+│   │   │                         # Cart, Orders, Farmer, IncomingOrders, Admin, NotFound
+│   │   ├── test/                 # setup, MSW (handlers, server), renderWithProviders
+│   │   └── e2e/                  # Playwright: catalog, farmers (@smoke), auth, farmer, order, reviews
+│   ├── playwright.config.js, vite.config.js, eslint.config.js
+│   └── vercel.json               # SPA: любые пути → index.html
+├── agromarket-next/              # ЛР11: перенос витрины на Next.js App Router (отдельный проект)
+└── .github/workflows/            # CI (working-directory: agromarket-react) и E2E smoke
+```
+
 ## Запуск
 
 ```bash
+cd agromarket-react
 npm install
 npm run dev        # http://localhost:5173, API — из .env.development (VITE_API_URL)
 ```
@@ -21,31 +47,15 @@ npm run dev        # http://localhost:5173, API — из .env.development (VITE_
 `VITE_API_URL` — публичный адрес API (подставляется в бандл), секретов в `VITE_`-переменных быть не может.
 Принимаются оба варианта: `https://host` и `https://host/api`.
 
-## Структура
-
-```text
-src/
-├── main.jsx                 # BrowserRouter → AuthProvider → CartProvider → App
-├── App.jsx                  # Header, маршруты, Footer
-├── api.js                   # apiFetch: адрес из VITE_API_URL, токен, ошибки API
-├── context/                 # AuthContext (вход), CartContext (корзина в localStorage)
-├── components/              # ProductCard, AddToCartButton, Header, Footer, ContactForm,
-│                            # AddProductForm, ProductReviews, Rating, RequireAuth
-├── pages/                   # Catalog, Product, Login, Register, Cart, Orders,
-│                            # Farmer, IncomingOrders, Admin, NotFound
-├── index.css, layout.css    # базовые стили и раскладка (Flexbox, Grid, mobile-first)
-└── test/                    # setup, MSW (handlers, server), renderWithProviders
-e2e/                         # Playwright: catalog (@smoke), auth, farmer, order, reviews
-legacy/                      # ЛР1 (визитка) и ЛР2 (статическая витрина + json-server)
-agromarket-next/             # ЛР11: перенос витрины на Next.js App Router (отдельный проект)
-```
-
+ЛР2 (статическая витрина): `cd back && npm install && npm start` (json-server на :3001), затем открыть `index.html` из корня через Live Server.
 ## Маршруты
 
 | Путь | Страница | Доступ |
 |---|---|---|
 | `/` | каталог, поиск, доставка, оптовая заявка | все |
-| `/products/:id` | товар, рейтинг, отзывы | все (отзыв — купившим) |
+| `/products/:id` | товар, рейтинг, отзывы, ссылка на фермера | все (отзыв — купившим) |
+| `/farmers` | список фермеров: регион, число товаров, рейтинг | все |
+| `/farmers/:id?category=` | профиль фермера, товары по категориям, отзывы о фермере; свой профиль фермер редактирует здесь же | все (отзыв — покупателю товаров фермера) |
 | `/login`, `/register` | вход и регистрация | все |
 | `/cart` | корзина и оформление заказа | все (оформить — после входа) |
 | `/orders` | мои заказы, отмена нового | вошедшие |
@@ -54,6 +64,8 @@ agromarket-next/             # ЛР11: перенос витрины на Next.j
 | `/admin` | оптовые заявки и роли пользователей | админ |
 
 ## Тесты
+
+Все команды — в папке `agromarket-react`.
 
 - `npm test` / `npm run test:run` — компонентные тесты (Vitest + React Testing Library + MSW)
 - `npm run coverage` — покрытие
@@ -66,15 +78,15 @@ agromarket-next/             # ЛР11: перенос витрины на Next.j
 
 | Уровень | Что проверяет | Кол-во тестов | Время прогона |
 |---|---|---|---|
-| Сервер: Supertest (ЛР8, ЛР13, ЛР14) | эндпоинты, права, транзакции, гонка | 70+ | ~10–20 с |
-| Клиент: компонентные (Vitest + RTL + MSW) | компоненты и страницы на подменённом API | 45+ | ~5–10 с |
-| E2E: Playwright (локально) | сценарии пользователя в браузере | 12 | ~30–60 с |
-| Smoke: Playwright (продакшен) | сайт жив, каталог и страницы открываются | 4 | ~10–90 с |
+| Сервер: Supertest (ЛР8, ЛР13, ЛР14) | эндпоинты, права, транзакции, гонка | 90 | ~10–20 с |
+| Клиент: компонентные (Vitest + RTL + MSW) | компоненты и страницы на подменённом API | 64 | ~10 с |
+| E2E: Playwright (локально) | сценарии пользователя в браузере | 14 | ~30–60 с |
+| Smoke: Playwright (продакшен) | сайт жив, каталог, фермеры и страницы открываются | 5 | ~10–90 с |
 
 Время — ориентир; точные значения — из вывода `npm run test:run` и `npm run e2e` на вашем компьютере.
 
 ## CI
-`.github/workflows/ci.yml` — на каждый PR и push в `main`: `npm ci` → `lint` → `test:run` → `build`.
+`.github/workflows/ci.yml` — на каждый PR и push в `main` (в папке `agromarket-react`): `npm ci` → `lint` → `test:run` → `build`.
 `.github/workflows/e2e-smoke.yml` — smoke против продакшена: по кнопке, ежедневно и после каждого деплоя Vercel.
 Ветка `main` защищена: Settings → Branches → Require status checks to pass → `test`.
 
@@ -123,6 +135,7 @@ agromarket-next/             # ЛР11: перенос витрины на Next.j
 - Корзина — `CartContext` + `localStorage`; на сервер отправляются только `productId` и `quantity`, сумму считает сервер.
 - «Мои заказы» (`/orders`): загрузка, пусто, ошибка, отмена нового заказа, сообщение `?created=42`.
 - «Заказы на мои товары» (`/farmer/orders`) — только для фермера/админа; ссылка покупателю не показывается.
+- Фермеры: `/farmers` (загрузка, пусто, ошибка) и `/farmers/:id` — профиль, фильтр по категории через `?category=`, отзывы о фермере (форма только покупателю, ошибки 403/400 в `role="alert"`, кнопка блокируется на время отправки), форма «Мой профиль» только на своей странице фермера.
 - Отзывы (итоговый проект): `ProductReviews` на странице товара — список, форма только вошедшим, ошибки сервера (403/409/400) в `role="alert"`, рейтинг в карточках каталога.
 
 **Использовал(а) ли ИИ и для чего:** _заполнить честно (требование силлабуса)._

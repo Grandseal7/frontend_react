@@ -252,3 +252,29 @@ img {
     top: 90px;
   }
 }
+
+/* ===== Фермеры (ЛР14): список и фильтр по категориям ===== */
+.farmer-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.farmer-profile {
+  display: grid;
+  gap: 16px;
+}
+
+.category-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.category-filter button[aria-pressed='true'] {
+  font-weight: 700;
+  outline: 2px solid currentColor;
+}

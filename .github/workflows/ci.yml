@@ -3,6 +3,9 @@ on:
   push:
     branches: [main]
   pull_request:
+defaults:
+  run:
+    working-directory: agromarket-react   # React-приложение лежит в подпапке
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -12,6 +15,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: agromarket-react/package-lock.json
       - run: npm ci
       - run: npm run lint --if-present
       - run: npm run test:run

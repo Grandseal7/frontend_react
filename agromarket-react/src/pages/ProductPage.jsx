@@ -52,7 +52,11 @@ export default function ProductPage() {
         <div className="product-detail__info">
           <h1>{product.name}</h1>
           <p>Категория: {product.category || 'Без категории'}</p>
-          {product.farmer && <p>Фермер: {product.farmer}</p>}
+          {product.farmer && (
+            <p>Фермер: {product.farmer_id
+              ? <Link to={`/farmers/${product.farmer_id}`}>{product.farmer}</Link>
+              : product.farmer}</p>
+          )}
           <p className="price">{money(product.price)} / {product.unit}</p>
           <p>{product.stock > 0 ? `В наличии: ${product.stock} ${product.unit}` : 'Нет в наличии'}</p>
           <Rating rating={product.rating} count={product.reviews_count} />

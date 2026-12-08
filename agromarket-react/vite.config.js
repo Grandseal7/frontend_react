@@ -9,11 +9,11 @@ export default defineConfig({
     globals: true,                     // describe/test/expect без импорта
     setupFiles: './src/test/setup.js',
     css: false,
-    // E2E запускает Playwright, а не Vitest; legacy и Next.js — отдельные проекты
-    exclude: [...configDefaults.exclude, 'e2e/**', 'legacy/**', 'agromarket-next/**'],
+    // E2E (src/e2e) запускает Playwright, а не Vitest
+    exclude: [...configDefaults.exclude, '**/e2e/**'],
     coverage: {
       include: ['src/**'],
-      exclude: ['src/test/**', 'src/main.jsx'],
+      exclude: ['src/test/**', 'src/e2e/**', 'src/main.jsx'],
     },
   },
 });
