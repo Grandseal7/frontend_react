@@ -1,14 +1,14 @@
 # АгроМаркет — клиент (React + Vite)
 
-![CI](https://github.com/ЛОГИН/agromarket-react/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/Grandseal7/frontend_react/actions/workflows/ci.yml/badge.svg)
 
 Интернет-магазин фермерских продуктов «АгроМаркет»: каталог, корзина, заказы, отзывы, кабинет фермера и панель администратора.
-Сервер — в репозитории `agromarket-api`.
+Сервер — в репозитории [Grandseal7/backend_api](https://github.com/Grandseal7/backend_api).
 
 **Выполнил: Salimzhan Galymbek. Почта: galym.salimzhan@gmail.com**
 
-- Сайт (Vercel): https://agromarket-ЛОГИН.vercel.app
-- API (Render): https://agromarket-api-ЛОГИН.onrender.com/api/health
+- Сайт (Vercel): https://frontend-react-topaz-seven.vercel.app
+- API (Render): https://agromarket-api-grandseal7.onrender.com/api/health
 
 ## Структура репозитория
 
@@ -43,7 +43,7 @@ npm install
 npm run dev        # http://localhost:5173, API — из .env.development (VITE_API_URL)
 ```
 
-Нужен запущенный `agromarket-api` на `http://localhost:3000` (`npm run dev` в его папке).
+Нужен запущенный API (`backend_api`) на `http://localhost:3000` (`npm run dev` в его папке).
 `VITE_API_URL` — публичный адрес API (подставляется в бандл), секретов в `VITE_`-переменных быть не может.
 Принимаются оба варианта: `https://host` и `https://host/api`.
 
@@ -138,4 +138,4 @@ npm run dev        # http://localhost:5173, API — из .env.development (VITE_
 - Фермеры: `/farmers` (загрузка, пусто, ошибка) и `/farmers/:id` — профиль, фильтр по категории через `?category=`, отзывы о фермере (форма только покупателю, ошибки 403/400 в `role="alert"`, кнопка блокируется на время отправки), форма «Мой профиль» только на своей странице фермера.
 - Отзывы (итоговый проект): `ProductReviews` на странице товара — список, форма только вошедшим, ошибки сервера (403/409/400) в `role="alert"`, рейтинг в карточках каталога.
 
-**Использовал(а) ли ИИ и для чего:** _заполнить честно (требование силлабуса)._
+
